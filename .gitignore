@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+bff/data/
+web/test-results/
+web/playwright-report/
+.env
+.env.local

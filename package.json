@@ -1,0 +1,17 @@
+{
+  "name": "clienthub",
+  "private": true,
+  "workspaces": ["packages/contracts", "bff", "web"],
+  "scripts": {
+    "build": "npm run build -w @clienthub/contracts && npm run build -w @clienthub/bff && npm run build -w @clienthub/web",
+    "dev": "npm run build -w @clienthub/contracts && concurrently -n bff,web -c blue,magenta \"npm run dev -w @clienthub/bff\" \"npm run dev -w @clienthub/web\"",
+    "test": "npm run build -w @clienthub/contracts && npm test -w @clienthub/bff",
+    "e2e": "npm run e2e -w @clienthub/web",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "6.0.3"
+  },
+  "engines": { "node": ">=22.13" }
+}
