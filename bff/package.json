@@ -1,0 +1,30 @@
+{
+  "name": "@clienthub/bff",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend-for-frontend: aggregates ShipPulse and LedgerSync for the portal, enforces roles",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@clienthub/contracts": "1.0.0",
+    "express": "^5.3.0",
+    "jose": "^6.3.1",
+    "multer": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^24.0.0",
+    "@types/supertest": "^6.0.3",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
+  }
+}
